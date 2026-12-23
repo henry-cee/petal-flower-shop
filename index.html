@@ -1,128 +1,200 @@
-Anthesis — A living flower shop
-Skip to flowers
-✳anthesis.
-1,284 petals on screen·0 images
-Flowers
-My bouquet 0
-Play tour ▶
-Sound off ◖
-ROSE
-✳Growing something lovely…
-ROSE / 01DRAG TO LOOK AROUND
-PRESS AND HOLD THE FLOWER
-0107
-THE FIRST BLOOM 01 — 07
-Say it
-in red.
-Forty-four petals wound around a centre you never quite see. Cut the morning they ship, while the outer petals are still holding on.
-＋ Add a rose to my bouquet
-MEANINGDevotion
-IN SEASONMay to October
-LASTS7 days in water
-PRICE$6 a stem
-A LITTLE SUNSHINE 02 — 07
-Carry the
-sun inside.
-Young ones turn to follow the light across the sky. Grown ones face east and stay there, which is where the bees like them.
-＋ Add a sunflower to my bouquet
-MEANINGLoyalty
-IN SEASONJuly to September
-LASTS10 days in water
-PRICE$4 a stem
-SOFTLY, ALL AT ONCE 03 — 07
-So loved
-ones never wilt.
-A hundred soft folds, opening slowly into something impossibly generous. A peony never learned how to do anything halfway.
-＋ Add a peony to my bouquet
-MEANINGGood fortune
-IN SEASONApril to June
-LASTS5–7 days in water
-PRICE$8 a stem
-BEAUTY IN EVERY DETAIL 04 — 07
-Begin
-again.
-A hundred precise little decisions, arranged into one fearless bloom. The dahlia is proof that starting over can be spectacular.
-＋ Add a dahlia to my bouquet
-MEANINGNew beginnings
-IN SEASONJune to October
-LASTS5 days in water
-PRICE$7 a stem
-A QUIETER KIND OF JOY 05 — 07
-No water.
-No waiting.
-Tiny violet bells gathered along a silver-green stem. Let the day slow down. Let the room smell like a summer afternoon.
-＋ Add lavender to my bouquet
-MEANINGSerenity
-IN SEASONJune to August
-LASTSEverlasting when dried
-PRICE$5 a stem
-MAKE ROOM FOR WONDER 06 — 07
-Let it
-unfold.
-Six long petals stretch into the light, each one carrying a quiet constellation of colour. Some things are worth opening up for.
-＋ Add a lily to my bouquet
-MEANINGRenewal
-IN SEASONMay to September
-LASTS10–14 days in water
-PRICE$6 a stem
-THE LAST WORD IS YOURS 07 — 07
-Who would you
-send yours to?
-A simple shape with a thousand ways to say it. Pick a colour, tie it with a ribbon, and let someone know they crossed your mind.
-＋ Add a tulip to my bouquet
-MEANINGPerfect love
-IN SEASONNovember to May
-LASTS7–10 days in water
-PRICE$5 a stem
-KEEP SCROLLING↓
-✳
-A small thing, made with a lot of care
-Every petal is
-drawn by code.
-No stock photos. No shortcuts. Just geometry, light, a little mathematics, and the patience to let something beautiful grow.
-THREE.JS·PROCEDURAL PETALS·MADE TO MOVE
-THE LITTLE FLOWER STUDIO
-Make one for
-someone special.
-Choose the flowers, find their ribbon, and write the words you want them to keep.
-YOUR ARRANGEMENT00 STEMS
-✳
-ARRANGED WITH FEELING№ 001
-01CHOOSE YOUR BLOOMS
-Tap a flower to add it. Every stem is a little different.
-✿Rose＋
-✿Sunflower＋
-✿Peony＋
-✿Dahlia＋
-✿Lavender＋
-✿Lily＋
-✿Tulip＋
-Your stems will appear here.
-02PICK A RIBBON
-03WRITE A LITTLE NOTE
-Recipient name
-Your personal note
-0 / 180ONLY THE WORDS YOU CHOOSE
-Create my flower note ↗Start again
-✿
-A flower is a feeling
-Send a little
-something lovely.
-Make your bouquet ↗
-✳anthesis.MADE WITH CARE, DOWN TO THE LAST PETAL.BACK TO THE FLOWERS ↑
-A little something
-Your bouquet.
-×
-Every stem you choose makes this one a little more yours.
-✿
-Your bouquet is waiting
-for its first flower.
-Meet the flowers ↗
-YOUR STEMS0 stems
-Finish your bouquet ↗
-×
-✿A LITTLE SOMETHING FOR YOU
-Dear someone,
-You make ordinary days feel like spring.
-With love, always.ANTHESIS ✳
-Download your note ↓Copy message
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8b1538">
+  <meta name="description" content="Anthesis — a living flower shop. Seven flowers, drawn in real time with code. Build a bouquet and make a note for someone special.">
+  <title>Anthesis — A living flower shop</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body class="theme-rose">
+  <a class="skip-link" href="#experience">Skip to flowers</a>
+  <header class="topbar">
+    <a class="wordmark" href="#experience" aria-label="Anthesis home"><span class="wordmark-flower">✳</span>anthesis<span class="wordmark-period">.</span></a>
+    <div class="live-status" aria-live="polite"><span class="live-dot"></span><span id="petalCount">1,284 petals on screen</span><span class="status-divider">·</span><span>0 images</span></div>
+    <nav class="top-actions" aria-label="Main navigation">
+      <a href="#experience" class="top-link active" id="flowersLink">Flowers</a>
+      <button class="top-link bouquet-open" id="openBouquet">My bouquet <span class="count-pill" id="bouquetCount">0</span></button>
+      <button class="top-link" id="tourButton">Play tour <span class="nav-play">▶</span></button>
+      <button class="top-link sound-toggle" id="soundToggle" aria-pressed="false">Sound off <span class="sound-icon">◖</span></button>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="journey" id="experience" aria-label="The seven flowers">
+      <div class="experience-frame" id="experienceFrame">
+        <div class="ghost-word" id="ghostWord" aria-hidden="true">ROSE</div>
+        <div class="canvas-vignette"></div>
+        <canvas id="flowerCanvas" aria-label="A three-dimensional flower bouquet made from procedurally generated petals"></canvas>
+        <div class="canvas-loading" id="canvasLoading"><span class="loading-flower">✳</span><span>Growing something lovely…</span></div>
+        <div class="canvas-caption"><span id="sceneFlowerName">ROSE / 01</span><span>DRAG TO LOOK AROUND</span></div>
+        <div class="petal-hint"><span class="hint-dot"></span> PRESS AND HOLD THE FLOWER</div>
+        <div class="side-index" id="sideIndex"><span>01</span><i></i><span>07</span></div>
+      </div>
+      <div class="journey-steps" id="journeySteps">
+        <article class="flower-step is-active" data-flower="rose" data-index="0" id="rose">
+          <div class="step-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE FIRST BLOOM <span class="eyebrow-number">01 — 07</span></p>
+            <h1>Say it<br><em>in red.</em></h1>
+            <p class="flower-description">Forty-four petals wound around a centre you never quite see. Cut the morning they ship, while the outer petals are still holding on.</p>
+            <button class="outline-cta add-flower" data-flower="rose"><span class="cta-plus">＋</span> Add a rose to my bouquet</button>
+            <div class="flower-facts"><div><span>MEANING</span><strong>Devotion</strong></div><div><span>IN SEASON</span><strong>May to October</strong></div><div><span>LASTS</span><strong>7 days in water</strong></div><div><span>PRICE</span><strong>$6 a stem</strong></div></div>
+          </div>
+        </article>
+        <article class="flower-step" data-flower="sunflower" data-index="1" id="sunflower">
+          <div class="step-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE SUNSHINE <span class="eyebrow-number">02 — 07</span></p>
+            <h1>Carry the<br><em>sun inside.</em></h1>
+            <p class="flower-description">Young ones turn to follow the light across the sky. Grown ones face east and stay there, which is where the bees like them.</p>
+            <button class="outline-cta add-flower" data-flower="sunflower"><span class="cta-plus">＋</span> Add a sunflower to my bouquet</button>
+            <div class="flower-facts"><div><span>MEANING</span><strong>Loyalty</strong></div><div><span>IN SEASON</span><strong>July to September</strong></div><div><span>LASTS</span><strong>10 days in water</strong></div><div><span>PRICE</span><strong>$4 a stem</strong></div></div>
+          </div>
+        </article>
+        <article class="flower-step" data-flower="peony" data-index="2" id="peony">
+          <div class="step-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> SOFTLY, ALL AT ONCE <span class="eyebrow-number">03 — 07</span></p>
+            <h1>So loved<br><em>ones never wilt.</em></h1>
+            <p class="flower-description">A hundred soft folds, opening slowly into something impossibly generous. A peony never learned how to do anything halfway.</p>
+            <button class="outline-cta add-flower" data-flower="peony"><span class="cta-plus">＋</span> Add a peony to my bouquet</button>
+            <div class="flower-facts"><div><span>MEANING</span><strong>Good fortune</strong></div><div><span>IN SEASON</span><strong>April to June</strong></div><div><span>LASTS</span><strong>5–7 days in water</strong></div><div><span>PRICE</span><strong>$8 a stem</strong></div></div>
+          </div>
+        </article>
+        <article class="flower-step" data-flower="dahlia" data-index="3" id="dahlia">
+          <div class="step-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> BEAUTY IN EVERY DETAIL <span class="eyebrow-number">04 — 07</span></p>
+            <h1>Begin<br><em>again.</em></h1>
+            <p class="flower-description">A hundred precise little decisions, arranged into one fearless bloom. The dahlia is proof that starting over can be spectacular.</p>
+            <button class="outline-cta add-flower" data-flower="dahlia"><span class="cta-plus">＋</span> Add a dahlia to my bouquet</button>
+            <div class="flower-facts"><div><span>MEANING</span><strong>New beginnings</strong></div><div><span>IN SEASON</span><strong>June to October</strong></div><div><span>LASTS</span><strong>5 days in water</strong></div><div><span>PRICE</span><strong>$7 a stem</strong></div></div>
+          </div>
+        </article>
+        <article class="flower-step" data-flower="lavender" data-index="4" id="lavender">
+          <div class="step-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A QUIETER KIND OF JOY <span class="eyebrow-number">05 — 07</span></p>
+            <h1>No water.<br><em>No waiting.</em></h1>
+            <p class="flower-description">Tiny violet bells gathered along a silver-green stem. Let the day slow down. Let the room smell like a summer afternoon.</p>
+            <button class="outline-cta add-flower" data-flower="lavender"><span class="cta-plus">＋</span> Add lavender to my bouquet</button>
+            <div class="flower-facts"><div><span>MEANING</span><strong>Serenity</strong></div><div><span>IN SEASON</span><strong>June to August</strong></div><div><span>LASTS</span><strong>Everlasting when dried</strong></div><div><span>PRICE</span><strong>$5 a stem</strong></div></div>
+          </div>
+        </article>
+        <article class="flower-step" data-flower="lily" data-index="5" id="lily">
+          <div class="step-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> MAKE ROOM FOR WONDER <span class="eyebrow-number">06 — 07</span></p>
+            <h1>Let it<br><em>unfold.</em></h1>
+            <p class="flower-description">Six long petals stretch into the light, each one carrying a quiet constellation of colour. Some things are worth opening up for.</p>
+            <button class="outline-cta add-flower" data-flower="lily"><span class="cta-plus">＋</span> Add a lily to my bouquet</button>
+            <div class="flower-facts"><div><span>MEANING</span><strong>Renewal</strong></div><div><span>IN SEASON</span><strong>May to September</strong></div><div><span>LASTS</span><strong>10–14 days in water</strong></div><div><span>PRICE</span><strong>$6 a stem</strong></div></div>
+          </div>
+        </article>
+        <article class="flower-step" data-flower="tulip" data-index="6" id="tulip">
+          <div class="step-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE LAST WORD IS YOURS <span class="eyebrow-number">07 — 07</span></p>
+            <h1>Who would you<br><em>send yours to?</em></h1>
+            <p class="flower-description">A simple shape with a thousand ways to say it. Pick a colour, tie it with a ribbon, and let someone know they crossed your mind.</p>
+            <button class="outline-cta add-flower" data-flower="tulip"><span class="cta-plus">＋</span> Add a tulip to my bouquet</button>
+            <div class="flower-facts"><div><span>MEANING</span><strong>Perfect love</strong></div><div><span>IN SEASON</span><strong>November to May</strong></div><div><span>LASTS</span><strong>7–10 days in water</strong></div><div><span>PRICE</span><strong>$5 a stem</strong></div></div>
+          </div>
+        </article>
+      </div>
+      <div class="journey-progress" aria-label="Flower journey progress"><span id="journeyProgress"></span></div>
+      <div class="scroll-cue"><span>KEEP SCROLLING</span><span class="scroll-arrow">↓</span></div>
+    </section>
+
+    <section class="interlude" aria-label="About the flowers">
+      <div class="interlude-mark">✳</div>
+      <p class="eyebrow">A small thing, made with a lot of care</p>
+      <h2>Every petal is<br><em>drawn by code.</em></h2>
+      <p class="interlude-copy">No stock photos. No shortcuts. Just geometry, light, a little mathematics, and the patience to let something beautiful grow.</p>
+      <div class="interlude-line"><span>THREE.JS</span><span>·</span><span>PROCEDURAL PETALS</span><span>·</span><span>MADE TO MOVE</span></div>
+    </section>
+
+    <section class="workshop" id="make">
+      <div class="workshop-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE LITTLE FLOWER STUDIO</p>
+        <h2>Make one for<br><em>someone special.</em></h2>
+        <p>Choose the flowers, find their ribbon, and write the words you want them to keep.</p>
+      </div>
+      <div class="studio-grid">
+        <div class="bouquet-preview-card">
+          <div class="preview-topline"><span>YOUR ARRANGEMENT</span><span id="previewStemCount">00 STEMS</span></div>
+          <div class="bouquet-illustration" id="bouquetIllustration" aria-label="Your bouquet preview">
+            <div class="preview-blooms" id="previewBlooms"><span class="empty-bloom">✳</span></div>
+            <div class="preview-stems"></div><div class="preview-wrap" id="previewWrap"></div><div class="preview-tie" id="previewTie"></div>
+          </div>
+          <div class="preview-footer"><span>ARRANGED WITH FEELING</span><span>№ 001</span></div>
+        </div>
+        <div class="studio-controls">
+          <div class="control-group">
+            <div class="control-heading"><span>01</span><label>CHOOSE YOUR BLOOMS</label><span class="control-rule"></span></div>
+            <p class="control-help">Tap a flower to add it. Every stem is a little different.</p>
+            <div class="flower-picker" id="flowerPicker">
+              <button class="picker-flower" data-flower="rose"><span class="picker-dot" style="--dot:#df365a">✿</span><span>Rose</span><b>＋</b></button>
+              <button class="picker-flower" data-flower="sunflower"><span class="picker-dot" style="--dot:#f4c23e">✿</span><span>Sunflower</span><b>＋</b></button>
+              <button class="picker-flower" data-flower="peony"><span class="picker-dot" style="--dot:#e5a1ca">✿</span><span>Peony</span><b>＋</b></button>
+              <button class="picker-flower" data-flower="dahlia"><span class="picker-dot" style="--dot:#d97e9e">✿</span><span>Dahlia</span><b>＋</b></button>
+              <button class="picker-flower" data-flower="lavender"><span class="picker-dot" style="--dot:#a897da">✿</span><span>Lavender</span><b>＋</b></button>
+              <button class="picker-flower" data-flower="lily"><span class="picker-dot" style="--dot:#f0eee3">✿</span><span>Lily</span><b>＋</b></button>
+              <button class="picker-flower" data-flower="tulip"><span class="picker-dot" style="--dot:#e9785f">✿</span><span>Tulip</span><b>＋</b></button>
+            </div>
+            <div class="selected-stems" id="selectedStems"><span class="empty-selection">Your stems will appear here.</span></div>
+          </div>
+          <div class="control-group ribbon-group">
+            <div class="control-heading"><span>02</span><label>PICK A RIBBON</label><span class="control-rule"></span></div>
+            <div class="ribbon-picker" id="ribbonPicker">
+              <button class="ribbon-swatch selected" data-ribbon="berry" style="--ribbon:#a52f50" aria-label="Berry ribbon" title="Berry"></button>
+              <button class="ribbon-swatch" data-ribbon="gold" style="--ribbon:#c4a254" aria-label="Golden ribbon" title="Gold"></button>
+              <button class="ribbon-swatch" data-ribbon="sage" style="--ribbon:#829c83" aria-label="Sage ribbon" title="Sage"></button>
+              <button class="ribbon-swatch" data-ribbon="ink" style="--ribbon:#343c37" aria-label="Forest ribbon" title="Forest"></button>
+              <button class="ribbon-swatch" data-ribbon="blush" style="--ribbon:#d99fa6" aria-label="Blush ribbon" title="Blush"></button>
+            </div>
+          </div>
+          <div class="control-group note-group">
+            <div class="control-heading"><span>03</span><label>WRITE A LITTLE NOTE</label><span class="control-rule"></span></div>
+            <label class="sr-only" for="recipientName">Recipient name</label>
+            <input type="text" id="recipientName" maxlength="35" placeholder="Who is this for?" autocomplete="off">
+            <label class="sr-only" for="giftNote">Your personal note</label>
+            <textarea id="giftNote" maxlength="180" placeholder="You make ordinary days feel like spring…"></textarea>
+            <div class="note-bottom"><span id="noteCount">0 / 180</span><span>ONLY THE WORDS YOU CHOOSE</span></div>
+          </div>
+          <div class="studio-actions"><button class="solid-cta" id="createCardButton">Create my flower note <span>↗</span></button><button class="quiet-cta" id="clearBouquet">Start again</button></div>
+          <p class="studio-feedback" id="studioFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-note">
+      <div class="closing-flower">✿</div>
+      <p class="eyebrow">A flower is a feeling</p>
+      <h2>Send a little<br><em>something lovely.</em></h2>
+      <button class="light-cta" id="closingCreate">Make your bouquet <span>↗</span></button>
+      <footer class="site-footer"><a class="wordmark footer-wordmark" href="#experience"><span class="wordmark-flower">✳</span>anthesis<span class="wordmark-period">.</span></a><span>MADE WITH CARE, DOWN TO THE LAST PETAL.</span><a href="#experience">BACK TO THE FLOWERS ↑</a></footer>
+    </section>
+  </main>
+
+  <aside class="bouquet-drawer" id="bouquetDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-scrim" id="drawerScrim"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header"><div><p class="eyebrow">A little something</p><h2 id="drawerTitle">Your bouquet<span>.</span></h2></div><button class="drawer-close" id="closeBouquet" aria-label="Close bouquet">×</button></div>
+      <p class="drawer-intro">Every stem you choose makes this one a little more yours.</p>
+      <div class="drawer-items" id="drawerItems"><div class="drawer-empty"><span>✿</span><p>Your bouquet is waiting<br>for its first flower.</p><a href="#experience" id="startPicking">Meet the flowers ↗</a></div></div>
+      <div class="drawer-bottom"><div class="drawer-total"><span>YOUR STEMS</span><strong id="drawerTotal">0 stems</strong></div><button class="solid-cta" id="goToStudio">Finish your bouquet <span>↗</span></button></div>
+    </div>
+  </aside>
+
+  <dialog class="note-dialog" id="noteDialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close note preview">×</button></form>
+    <div class="note-card-art"><span class="note-card-flower">✿</span><span class="note-card-kicker">A LITTLE SOMETHING FOR YOU</span><h2 id="cardRecipient">Dear someone,</h2><p id="cardMessage">You make ordinary days feel like spring.</p><span class="note-card-signoff">With love, always.</span><span class="note-card-brand">ANTHESIS ✳</span></div>
+    <div class="dialog-actions"><button class="solid-cta" id="downloadCard">Download your note <span>↓</span></button><button class="quiet-cta" id="copyCard">Copy message</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
